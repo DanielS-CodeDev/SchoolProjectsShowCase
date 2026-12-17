@@ -1,0 +1,224 @@
+																				(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon					
+No data file given
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon -l		
+No data file given
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon -l exMovieFile -ll
+Too many data files
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon A -l exMovieFile
+Too many data files
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon FileDoesNotExist
+FileDoesNotExist: No such file or directory
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon -l FileDoesNotExist
+FileDoesNotExist: No such file or directory
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile
+snoopy
+No actor with name snoopy in list
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+1
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon blankFile.txt
+test
+No actor with name test in list
+
+No actor with name  in list
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+1
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon blankFile.txt
+
+No actor with name  in list
+
+No actor with name  in list
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+1
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile
+Matt Damon
+Score: 3
+Robin Williams
+Score: 2
+Chris Penn
+Score: 1
+Kevin Bacon
+Score: 0
+James Best
+Score: No Bacon!
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile
+Matt Damon
+Score: 3
+Matt Damon
+Score: 3
+Jessica Tandy
+Score: 2
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile
+John Lithgow
+Score: 1
+  Matt Damon
+No actor with name   Matt Damon in list
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+1
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile
+Lori Singer
+Score: 1
+LORI SINGER
+No actor with name LORI SINGER in list
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+1
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFileDupNames
+Kevin Bacon
+Score: 0
+Jessica Tandy
+Score: 2
+Robin Williams
+Score: 2
+James Best
+Score: No Bacon!
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFile -l
+Kevin Bacon
+Score: 0
+Kevin Bacon
+Jessica Tandy
+Score: 2
+Jessica Tandy
+was in The World According to Garp with
+John Lithgow
+was in Footloose with
+Kevin Bacon
+Matt Damon
+Score: 3
+Matt Damon
+was in Good Will Hunting with
+Robin Williams
+was in The World According to Garp with
+John Lithgow
+was in Footloose with
+Kevin Bacon
+James Best
+Score: No Bacon!
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon -l exMovieFile
+Matt Damon
+Score: 3
+Matt Damon
+was in Good Will Hunting with
+Robin Williams
+was in The World According to Garp with
+John Lithgow
+was in Footloose with
+Kevin Bacon
+Chris Penn
+Score: 1
+Chris Penn
+was in Footloose with
+Kevin Bacon
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon -l exMovieFile -l -l
+Swoosie Kurtz
+Score: 2
+Swoosie Kurtz
+was in The World According to Garp with
+John Lithgow
+was in Footloose with
+Kevin Bacon
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFileDupNames -l
+Kevin Bacon
+Score: 0
+Kevin Bacon
+Jessica Tandy
+Score: 2
+Jessica Tandy
+was in The World According to Garp with
+John Lithgow
+was in Footloose with
+Kevin Bacon
+James Best
+Score: No Bacon!
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon exMovieFileWithSpace
+  Robin Williams
+Score: 3
+Robin Williams
+Score: 2
+James Best
+Score: No Bacon!
+James   Best
+Score: No Bacon!
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
+
+--------------------------------------------------------------------------------(PASSED)
+
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ bacon disjointMovieFile -l
+Patrick Stewart
+Score: No Bacon!
+Zendaya
+Score: 1
+Zendaya
+was in Dune with
+Kevin Bacon
+danielrshapiro@lectura:~/cs352/assignments/assg11/prob1$ echo $?
+0
